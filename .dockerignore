@@ -1,0 +1,12 @@
+.DS_Store
+.git
+.claude
+node_modules
+server/node_modules
+dist
+server/data
+server/.env
+npm-debug.log*
+Dockerfile
+docker-compose.yml
+compose.yaml

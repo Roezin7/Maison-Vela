@@ -1,0 +1,21 @@
+services:
+  maison-vela:
+    build:
+      context: .
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DB_PATH: /data/maisonvela.db
+      ADMIN_USER: ${ADMIN_USER:-admin}
+      ADMIN_PASSWORD_HASH: ${ADMIN_PASSWORD_HASH:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-maisonvela}
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production}
+      CORS_ORIGIN: ${CORS_ORIGIN:-}
+    volumes:
+      - maison-vela-data:/data
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+volumes:
+  maison-vela-data:

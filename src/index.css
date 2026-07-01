@@ -1,0 +1,341 @@
+@import "tailwindcss";
+
+@theme {
+  --color-charcoal: #1a1d21;
+  /* Warm cream tuned to the studio backdrop of the product photos so the
+     whole page shares one temperature with the imagery. */
+  --color-ivory: #f3ede2;
+  --color-steel: #334d66;
+  --color-gold: #b89b63;
+  --color-taupe: #a89f95;
+
+  /* Warm sand that matches the photo backdrops — used behind product shots
+     so their edges melt into the panel. */
+  --color-sand: #d8c6b3;
+  --color-sand-light: #e6dac9;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", "Helvetica Neue", sans-serif;
+}
+
+:root {
+  /* Shared fractal-noise tile for all grain/texture overlays */
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Keep anchored sections clear of the fixed navbar */
+section[id] {
+  scroll-margin-top: 84px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background-color: var(--color-ivory);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  font-optical-sizing: auto;
+  text-wrap: balance;
+}
+
+/* === Textures === */
+
+/* Film grain laid over a whole section. Pair with .grain-dark on dark sections. */
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image: var(--noise);
+  background-size: 240px 240px;
+  opacity: 0.045;
+  mix-blend-mode: multiply;
+}
+.grain-dark::after {
+  mix-blend-mode: screen;
+  opacity: 0.055;
+}
+
+/* Stronger noise for inner panels (product stages, leather previews, boxes) */
+.noise-panel {
+  position: relative;
+}
+.noise-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--noise);
+  background-size: 200px 200px;
+  opacity: 0.12;
+  mix-blend-mode: overlay;
+}
+
+/* Warm paper fibers for ivory sections */
+.texture-paper {
+  background-image:
+    radial-gradient(ellipse 90% 55% at 50% 0%, rgba(255, 255, 255, 0.65), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(26, 29, 33, 0.018) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(26, 29, 33, 0.012) 0 1px, transparent 1px 4px);
+}
+
+/* Diagonal linen weave for the warm grey sections */
+.texture-linen {
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% 100%, rgba(168, 159, 149, 0.16), transparent 70%),
+    repeating-linear-gradient(45deg, rgba(26, 29, 33, 0.018) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(-45deg, rgba(26, 29, 33, 0.018) 0 1px, transparent 1px 5px);
+}
+
+/* Real dark leather: layered grain at two scales over a warm near-black hide */
+.leather-real {
+  background-color: #221a13;
+  background-image:
+    radial-gradient(ellipse 95% 70% at 30% 10%, rgba(150, 112, 72, 0.30), transparent 62%),
+    radial-gradient(ellipse 110% 95% at 80% 100%, rgba(0, 0, 0, 0.55), transparent 65%),
+    var(--noise),
+    var(--noise);
+  background-size: auto, auto, 170px 170px, 64px 64px;
+  background-blend-mode: normal, normal, overlay, soft-light;
+}
+
+/* Initials debossed into dark leather: dark recess with a warm light catch below */
+.emboss-dark {
+  color: rgba(12, 8, 5, 0.85);
+  text-shadow:
+    0 -1px 1px rgba(0, 0, 0, 0.9),
+    0 1px 1px rgba(198, 156, 108, 0.30);
+}
+
+/* Aged brass snap button */
+.snap-brass {
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 30%, #ddbd8b, #b08c52 45%, #7d5f33 80%, #5e4623);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.45),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.45),
+    0 3px 8px rgba(0, 0, 0, 0.55),
+    0 0 0 3px rgba(0, 0, 0, 0.25);
+}
+
+/* Dark leather field with warm light + vignette for charcoal sections */
+.texture-leather {
+  background-image:
+    radial-gradient(ellipse 90% 70% at 12% 0%, rgba(184, 155, 99, 0.09), transparent 55%),
+    radial-gradient(ellipse 80% 80% at 92% 100%, rgba(51, 77, 102, 0.22), transparent 60%),
+    radial-gradient(ellipse 130% 110% at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.38) 100%);
+}
+
+::selection {
+  background-color: var(--color-gold);
+  color: var(--color-ivory);
+}
+
+/* Language change: subtle cross-fade on all text */
+.lang-fade {
+  transition: opacity 400ms ease;
+}
+.lang-fade.is-switching {
+  opacity: 0;
+}
+
+/* Thin elegant scrollbar for the horizontal gallery */
+.editorial-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-taupe) transparent;
+}
+.editorial-scroll::-webkit-scrollbar {
+  height: 3px;
+}
+.editorial-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-taupe);
+}
+.editorial-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Embossed monogram on leather */
+.emboss {
+  color: rgba(0, 0, 0, 0.28);
+  text-shadow:
+    0 1px 1px rgba(255, 255, 255, 0.18),
+    0 -1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.deboss-light {
+  color: rgba(0, 0, 0, 0.22);
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.25),
+    inset 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Fine gold underline that expands on hover */
+.gold-link {
+  position: relative;
+}
+.gold-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 1px;
+  background-color: var(--color-gold);
+  transition: width 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gold-link:hover::after {
+  width: 100%;
+}
+
+/* === Premium foundations === */
+
+/* Accessible, on-brand focus ring — keyboard users only */
+:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--color-ivory),
+    0 0 0 4px var(--color-gold);
+  border-radius: 1px;
+}
+
+/* Refined page scrollbar (WebKit) */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ivory);
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-taupe) 70%, transparent);
+  border: 3px solid var(--color-ivory);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold);
+}
+
+/* Crisp product imagery */
+img {
+  image-rendering: -webkit-optimize-contrast;
+}
+
+/*
+ * Premium button: a quiet outline that fills with a gold sweep from the left
+ * on hover. Two variants — solid (.btn-solid) starts filled, ghost is bare.
+ */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  overflow: hidden;
+  padding: 1.05rem 2.4rem;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  border: 1px solid var(--color-charcoal);
+  color: var(--color-charcoal);
+  background: transparent;
+  cursor: pointer;
+  transition: color 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  isolation: isolate;
+  min-height: 48px;
+  max-width: 100%;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.2;
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-charcoal);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn:hover {
+  color: var(--color-ivory);
+  border-color: var(--color-charcoal);
+}
+.btn:hover::before {
+  transform: scaleX(1);
+}
+.btn .btn-arrow {
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+/* Solid variant: starts charcoal, sweeps to a gold-lined ivory on hover */
+.btn-solid {
+  color: var(--color-ivory);
+}
+.btn-solid::before {
+  transform: scaleX(1);
+}
+.btn-solid:hover {
+  color: var(--color-charcoal);
+  border-color: var(--color-gold);
+}
+.btn-solid:hover::before {
+  transform: scaleX(0);
+  transform-origin: right;
+}
+
+@media (max-width: 640px) {
+  .btn {
+    width: 100%;
+    padding-inline: 1.25rem;
+    letter-spacing: 0.18em;
+  }
+}
+
+/* Gold variant for dark backgrounds */
+.btn-gold {
+  border-color: color-mix(in srgb, var(--color-gold) 60%, transparent);
+  color: var(--color-ivory);
+}
+.btn-gold::before {
+  background: var(--color-gold);
+}
+.btn-gold:hover {
+  color: var(--color-charcoal);
+  border-color: var(--color-gold);
+}
+
+/* Soft luxury elevation */
+.shadow-luxe {
+  box-shadow:
+    0 2px 8px -4px rgba(26, 29, 33, 0.18),
+    0 30px 60px -32px rgba(26, 29, 33, 0.4);
+}
