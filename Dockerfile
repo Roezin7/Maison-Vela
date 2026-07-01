@@ -23,6 +23,7 @@ FROM node:20-bookworm-slim AS runner
 
 ENV NODE_ENV=production
 ENV PORT=4150
+ENV DATABASE_SSL=false
 ENV DB_PATH=/data/maisonvela.db
 
 WORKDIR /app
