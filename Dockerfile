@@ -22,7 +22,7 @@ RUN npm ci --omit=dev
 FROM node:20-bookworm-slim AS runner
 
 ENV NODE_ENV=production
-ENV PORT=3000
+ENV PORT=4150
 ENV DB_PATH=/data/maisonvela.db
 
 WORKDIR /app
@@ -36,9 +36,9 @@ RUN mkdir -p /data \
 
 USER node
 
-EXPOSE 3000
+EXPOSE 4150
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
-  CMD node -e "fetch('http://127.0.0.1:' + (process.env.PORT || 3000) + '/api/health').then((res) => process.exit(res.ok ? 0 : 1)).catch(() => process.exit(1))"
+  CMD node -e "fetch('http://127.0.0.1:' + (process.env.PORT || 4150) + '/api/health').then((res) => process.exit(res.ok ? 0 : 1)).catch(() => process.exit(1))"
 
 CMD ["node", "server/index.js"]

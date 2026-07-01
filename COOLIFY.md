@@ -11,12 +11,12 @@ Esta app queda lista para desplegarse como un solo servicio Docker:
 1. Crea una base de datos Postgres en Coolify (o usa una existente).
 2. Crea un nuevo recurso en Coolify desde tu repositorio.
 3. Selecciona build con `Dockerfile`.
-4. Puerto interno: `3000`.
+4. Puerto interno: `4150`.
 5. Define variables de entorno:
 
 ```env
 NODE_ENV=production
-PORT=3000
+PORT=4150
 DATABASE_URL=postgres://postgres:jMzQkUS7S2u0PpXdeKtZnVPqpaDJloXepqZ7VPKONbVWuNUm6i3Zo9xXzq2AZz25@c1if82ofn7zh986iqtcuxsgc:5432/postgres
 ADMIN_USER=admin
 ADMIN_PASSWORD_HASH=$2a$10$fU39urPZASc4ozbyHibbeOjQUw0UxrnkZIQ8AIsihJOgust9DRQOi

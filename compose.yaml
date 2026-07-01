@@ -4,7 +4,7 @@ services:
       context: .
     environment:
       NODE_ENV: production
-      PORT: 3000
+      PORT: 4150
       DB_PATH: /data/maisonvela.db
       ADMIN_USER: ${ADMIN_USER:-admin}
       ADMIN_PASSWORD_HASH: ${ADMIN_PASSWORD_HASH:-}
@@ -14,7 +14,7 @@ services:
     volumes:
       - maison-vela-data:/data
     ports:
-      - "3000:3000"
+      - "4150:4150"
     restart: unless-stopped
 
 volumes:
