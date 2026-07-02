@@ -1,48 +1,16 @@
-import { useEffect, useState } from 'react'
 import { useLanguage } from '../context/LanguageContext'
 import WatchRoll from './WatchRoll'
 import { normalizeSize } from '../data/products'
+import manifest from 'virtual:real-images'
 
-// Expands an extensionless base path into the candidate files we accept,
-// lightest format first. Paths that already have an extension pass through.
-export function imageCandidates(base) {
-  if (!base) return []
-  if (/\.(webp|png|jpe?g)$/i.test(base)) return [base]
-  return [`${base}.webp`, `${base}.png`, `${base}.jpg`]
-}
-
-// Preloads candidate photos in order and returns the first that actually
-// exists and finished loading (or null). No broken-image flashes.
-export function useRealImage(sources) {
-  const list = Array.isArray(sources) ? sources : imageCandidates(sources)
-  const key = list.join('|')
-  const [src, setSrc] = useState(null)
-
-  useEffect(() => {
-    let cancelled = false
-    setSrc(null)
-    ;(async () => {
-      for (const candidate of list) {
-        const ok = await new Promise((resolve) => {
-          const img = new Image()
-          img.onload = () => resolve(true)
-          img.onerror = () => resolve(false)
-          img.src = candidate
-        })
-        if (cancelled) return
-        if (ok) {
-          setSrc(candidate)
-          return
-        }
-      }
-    })()
-    return () => {
-      cancelled = true
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key])
-
-  return src
+// Resolves an extensionless base path ('/products/noir-3') to the real photo
+// listed in the build-time manifest (webp > png > jpg), or null when the file
+// doesn't exist. Synchronous on purpose: the photo (or the SVG fallback)
+// renders on the very first paint — no probing, no placeholder flash.
+export function useRealImage(base) {
+  if (!base) return null
+  if (/\.(webp|png|jpe?g)$/i.test(base)) return base
+  return manifest[base] ?? null
 }
 
 // Shows the real product photo when it exists in /public/products,
@@ -59,6 +27,7 @@ export default function ProductVisual({ product, size = 3, fit = 'contain', clas
     <img
       src={src}
       alt={`The Essential Roll — ${product.name[lang]}`}
+      decoding="async"
       className={`${fit === 'cover' ? 'object-cover' : 'object-contain'} ${className}`}
     />
   )

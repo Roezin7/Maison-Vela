@@ -99,6 +99,8 @@ export default function Hero() {
               <img
                 src={heroPhoto}
                 alt="The Essential Watch Roll — Steel Blue"
+                fetchPriority="high"
+                decoding="async"
                 className="aspect-[4/3] w-full object-cover"
               />
             ) : (

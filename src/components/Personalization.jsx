@@ -24,6 +24,8 @@ export default function Personalization() {
               <img
                 src={photo}
                 alt=""
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-0 h-full w-full object-cover"
               />
             ) : (
